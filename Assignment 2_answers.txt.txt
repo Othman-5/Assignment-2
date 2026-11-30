@@ -1,0 +1,55 @@
+Explain what is the job of the Linker. 
+ --- > is Works during construction  after converting .c files to .o files to combaine object files and libraries into an executable file on hard disk  
+
+Explain what is the job of the Loader.  
+ --- ->  is Work when program is launched to transferring the executable file from the hard drive to memory and start the process 
+
+
+Example 1: process_creation.c (Creating Processes with fork())
+--------------------------------------------
+This program shows how to create a new child process from an existing
+parent process in Linux/Unix using the fork() system call.
+
+How it works:
+- It includes <stdio.h> for printf() and <unistd.h> for fork() and getpid().
+- When fork() is called, the operating system creates a copy of the
+  current process and returns a process ID (pid) of type pid_t:
+  * If pid == 0: The code is running inside the Child process. It prints
+    a message along with the child's PID using getpid().
+  * If pid > 0: The code is running inside the Parent process. It prints
+    a message along with the parent's PID using getpid().
+  * If pid < 0: Process creation failed, and it prints "Fork failed!".
+- After fork(), both processes run concurrently, so the parent or child
+  output may appear first depending on the OS CPU scheduler.
+
+
+Example 2: FILE1.c and FILE2.c (Multi-File Compilation & Linking)
+---------------------------------------
+This example demonstrates how a single C program can be split across
+multiple source files and combined into one executable.
+
+How it works:
+- FILE1.c defines the function hello(), which prints "Hello from file1!"
+  using printf(). It does not have a main() function because it is meant
+  to be used by another file.
+- FILE2.c declares void hello(); at the top so the compiler knows the
+  function exists, and then calls hello() inside main(), returning 0
+  when finished.
+- When compiled together, the linker connects the hello() function call
+  in FILE2.c to its actual definition in FILE1.c to produce one working
+  executable program.
+
+
+Example 3: simple_program.c (Simple C Program & Dynamic Libraries)
+------------------------
+This is a basic C program used to test compilation and inspect how shared
+libraries are loaded when a program starts.
+
+How it works:
+- It includes <stdio.h> and starts execution at main().
+- It calls printf("This is a simple program.\n"); to print a message to
+  the screen and returns 0 to indicate successful execution.
+- Using the 'ldd' command on the compiled binary shows the shared libraries
+  (such as libc.so.6) that the OS loader loads dynamically at runtime.
+
+
